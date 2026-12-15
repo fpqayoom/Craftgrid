@@ -1,6 +1,9 @@
 package com.fpqayoom.gridcraft;
 
 import android.app.NativeActivity;
+import android.content.ClipData;
+import android.content.ClipDescription;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
@@ -60,6 +63,24 @@ public final class MainActivity extends NativeActivity {
             intent.putExtra(Intent.EXTRA_TITLE, name);
             startActivityForResult(intent, REQUEST_SAVE);
         });
+    }
+
+    public String readGridCraftClipboardText() {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (clipboard == null) {
+            return null;
+        }
+        ClipData clip = clipboard.getPrimaryClip();
+        if (clip == null || clip.getItemCount() == 0) {
+            return null;
+        }
+        ClipDescription description = clip.getDescription();
+        if (!description.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN)
+                && !description.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML)) {
+            return null;
+        }
+        CharSequence text = clip.getItemAt(0).coerceToText(this);
+        return text == null ? null : text.toString();
     }
 
     @Override

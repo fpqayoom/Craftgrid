@@ -23,7 +23,9 @@ workflow builds and uploads the same debug APK for pushes, pull requests, and ma
 
 The SAF bridge opens workbook and picture bytes through the upstream UI's asynchronous host
 services. Save/export uses Android's `ACTION_CREATE_DOCUMENT`; PDF export is available there too.
-Desktop printer discovery and native spooler submission are not provided on Android.
+Plain-text Paste and the From Clipboard data import can read the Android system clipboard. Paste
+Special still requires GridCraft's internal cell clipboard. Desktop printer discovery and native
+spooler submission are not provided on Android.
 
 The UI library does not call `rfd` directly: the desktop host supplies synchronous `rfd` callbacks.
 The wrapper instead uses the UI's asynchronous open and download services, which fit Android's

@@ -14,6 +14,7 @@ pub fn services(app: AndroidApp) -> Services {
     let inbox: Inbox = Arc::new(Mutex::new(Vec::new()));
     let open_app = app.clone();
     let save_app = app.clone();
+    let clipboard_app = app.clone();
     let picture_app = app;
     let open_inbox = inbox.clone();
 
@@ -27,8 +28,33 @@ pub fn services(app: AndroidApp) -> Services {
         download: Some(Box::new(move |name, bytes| {
             save_document(&save_app, name, bytes);
         })),
+        paste_text: Some(Box::new(move || read_clipboard_text(&clipboard_app))),
         inbox: Some(inbox),
         ..Default::default()
+    }
+}
+
+fn read_clipboard_text(app: &AndroidApp) -> Option<String> {
+    match call_activity(app, |env, activity| {
+        let value = env
+            .call_method(
+                activity,
+                "readGridCraftClipboardText",
+                "()Ljava/lang/String;",
+                &[],
+            )?
+            .l()?;
+        if value.is_null() {
+            return Ok(None);
+        }
+        let text = JString::from(value);
+        Ok(Some(env.get_string(&text)?.to_string_lossy().into_owned()))
+    }) {
+        Ok(text) => text,
+        Err(error) => {
+            log::error!("could not read Android clipboard text: {error}");
+            None
+        }
     }
 }
 
