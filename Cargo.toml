@@ -10,8 +10,8 @@ crate-type = ["cdylib"]
 
 [dependencies]
 eframe = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564", default-features = false, features = ["android-native-activity", "default_fonts", "wgpu"] }
-gridcraft-engine = { git = "https://github.com/fpqayoom/gridcraft.git", branch = "main" }
-gridcraft-ui-egui = { git = "https://github.com/fpqayoom/gridcraft.git", branch = "main" }
+gridcraft-engine = { git = "https://github.com/fpqayoom/gridcraft.git", rev = "f887aa74da0f017e18b86bed0d36dc96d3cf2fe0" }
+gridcraft-ui-egui = { git = "https://github.com/fpqayoom/gridcraft.git", rev = "f887aa74da0f017e18b86bed0d36dc96d3cf2fe0" }
 jni = "0.21"
 log = "0.4"
 
